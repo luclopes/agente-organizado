@@ -1,0 +1,15 @@
+{
+  "name": "agente-organizado",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Guia de método e 6 skills em português para quem programa com agentes de código.",
+  "license": "MIT",
+  "author": "Lucas Lopes",
+  "repository": { "type": "git", "url": "git+https://github.com/luclopes/agente-organizado.git" },
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node tools/conferir-skills.mjs"
+  }
+}

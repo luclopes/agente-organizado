@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<!--
+  Formulário de exemplo. Os módulos do navegador não abrem direto do arquivo: rode, na pasta da skill,
+      python -m http.server 8000
+  e abra http://localhost:8000/assets/exemplo.html
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro da oficina Roda Livre</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 26rem; margin: 2rem auto; padding: 0 1rem; color: #1d1d1b; }
+    .campo { margin-bottom: 1.25rem; }
+    label { display: block; font-weight: 600; }
+    /* Letra de 16px ou mais: abaixo disso, o iPhone amplia a página ao tocar no campo. */
+    input { font: inherit; width: 100%; box-sizing: border-box; padding: .7rem; border: 1px solid #6b6b66; border-radius: 6px; }
+    input[aria-invalid="true"] { border: 2px solid #b3261e; }
+    .dica { margin: .25rem 0 0; color: #55554f; }
+    .erro { margin: .25rem 0 0; color: #b3261e; }
+    .erro:empty { display: none; }
+    button { font: inherit; font-weight: 600; padding: .8rem 1.2rem; border: 0; border-radius: 6px; background: #1f5c3a; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Cadastro da oficina</h1>
+  <form novalidate>
+    <div class="campo">
+      <label for="cpf">CPF</label>
+      <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" required aria-describedby="cpf-erro">
+      <p class="erro" id="cpf-erro"></p>
+    </div>
+    <div class="campo">
+      <label for="cnpj">CNPJ</label>
+      <input id="cnpj" name="cnpj" autocapitalize="characters" autocomplete="off" spellcheck="false" required aria-describedby="cnpj-dica cnpj-erro">
+      <p class="dica" id="cnpj-dica">Pode ter letras.</p>
+      <p class="erro" id="cnpj-erro"></p>
+    </div>
+    <div class="campo">
+      <label for="cep">CEP</label>
+      <input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" required aria-describedby="cep-erro">
+      <p class="erro" id="cep-erro"></p>
+    </div>
+    <div class="campo">
+      <label for="telefone">Telefone com DDD</label>
+      <input id="telefone" name="telefone" type="tel" autocomplete="tel" required aria-describedby="telefone-erro">
+      <p class="erro" id="telefone-erro"></p>
+    </div>
+    <button>Salvar</button>
+    <p role="status" id="resultado"></p>
+  </form>
+
+  <script type="module">
+    import { conferirCEP, conferirCNPJ, conferirCPF, conferirTelefone } from '../scripts/campos-br.mjs';
+
+    const form = document.querySelector('form');
+    const status = document.querySelector('#resultado');
+    const regras = { cpf: conferirCPF, cnpj: conferirCNPJ, cep: conferirCEP, telefone: conferirTelefone };
+
+    function conferir(campo) {
+      const resultado = regras[campo.name](campo.value);
+      campo.setAttribute('aria-invalid', String(!resultado.ok));
+      document.querySelector(`#${campo.id}-erro`).textContent = resultado.ok ? '' : resultado.mensagem;
+      if (resultado.ok) campo.value = resultado.formatado;
+      return resultado;
+    }
+
+    const campos = Object.keys(regras).map((nome) => form.elements[nome]);
+    for (const campo of campos) {
+      // Só confere quando a pessoa sai do campo, e não enquanto ela digita. Campo vazio espera o "Salvar".
+      campo.addEventListener('blur', () => campo.value.trim() && conferir(campo));
+    }
+
+    form.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const errados = campos.filter((campo) => !conferir(campo).ok);
+      status.textContent = errados.length ? '' : 'Tudo certo. Aqui o formulário seria enviado, e o servidor conferiria de novo.';
+      errados[0]?.focus();
+    });
+  </script>
+</body>
+</html>
