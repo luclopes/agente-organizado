@@ -48,6 +48,8 @@ Ao portar para outra linguagem, leia `references/regras-e-fontes.md` e leve junt
   atrapalha quem corrige um número no meio.
 - **Mostre o erro ao sair do campo ou ao enviar**, embaixo do campo, ligado a ele por `aria-describedby` e com
   `aria-invalid`. Ao enviar, leve o foco ao primeiro campo com erro.
+- **O botão não pode fugir do clique.** Se a mensagem some quando o campo perde o foco, o botão sobe entre apertar e
+  soltar, e o envio se perde. Evite com `preventDefault` no `mousedown` do botão, como no exemplo.
 - **Diga o que fazer.** "CNPJ inválido" não ajuda. "Falta o DDD" ajuda.
 - **CEP só preenche, nunca tranca.** Rua e bairro continuam editáveis, e o formulário anda mesmo se a busca falhar.
 

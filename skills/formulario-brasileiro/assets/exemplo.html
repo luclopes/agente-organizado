@@ -71,6 +71,9 @@
       campo.addEventListener('blur', () => campo.value.trim() && conferir(campo));
     }
 
+    // Sem isto, tocar em "Salvar" tira o foco do campo, a mensagem some, o botão muda de lugar e o clique se perde.
+    form.querySelector('button').addEventListener('mousedown', (evento) => evento.preventDefault());
+
     form.addEventListener('submit', (evento) => {
       evento.preventDefault();
       const errados = campos.filter((campo) => !conferir(campo).ok);
