@@ -1,0 +1,12 @@
+{
+  "name": "agente-organizado",
+  "description": "Skills gratuitas em português para quem programa com agentes de código.",
+  "owner": { "name": "Lucas Lopes" },
+  "plugins": [
+    {
+      "name": "agente-organizado",
+      "source": "./",
+      "description": "Seis skills em português: pedido-redondo, uma-pista-por-vez, pronto-com-prova, nota-de-passagem, recado-para-o-cliente e formulario-brasileiro."
+    }
+  ]
+}

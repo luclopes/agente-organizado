@@ -1,0 +1,23 @@
+name: A skill não ajudou
+description: O agente ignorou a skill, usou na hora errada ou seguiu e o resultado foi ruim
+labels: ["skill"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Qual skill, em qual agente
+      placeholder: "pronto-com-prova, no Codex"
+    validations:
+      required: true
+  - type: textarea
+    id: pedido
+    attributes:
+      label: O que você pediu (sem dado de cliente nem chave)
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: O que o agente fez, e o que você esperava
+    validations:
+      required: true

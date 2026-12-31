@@ -1,0 +1,23 @@
+name: Dado certo recusado, ou errado aceito
+description: O formulario-brasileiro errou num CPF, CNPJ, CEP ou telefone
+labels: ["formulario-brasileiro"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Não cole documento nem telefone de verdade.** Troque por um inventado que mostre o mesmo erro."
+  - type: input
+    id: texto
+    attributes:
+      label: O que foi digitado (inventado)
+    validations:
+      required: true
+  - type: textarea
+    id: resposta
+    attributes:
+      label: O que o código respondeu, e o que deveria responder
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte da regra, se souber

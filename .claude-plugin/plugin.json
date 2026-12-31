@@ -1,0 +1,8 @@
+{
+  "name": "agente-organizado",
+  "version": "0.1.0",
+  "description": "Seis skills em português para trabalhar com agente de código: pedir bem, provar que está pronto, achar a causa do defeito, passar o trabalho adiante, avisar o cliente e fazer formulário brasileiro.",
+  "author": { "name": "Lucas Lopes" },
+  "license": "MIT",
+  "keywords": ["pt-br", "agent-skills", "metodo", "handoff", "debugging", "cpf", "cnpj"]
+}
